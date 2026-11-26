@@ -50,7 +50,7 @@ export const TutorDetailPage: React.FC = () => {
   const queryClient = useQueryClient()
 
   const [inquiryModalOpen, setInquiryModalOpen] = useState(false)
-  const [selectedCategoryId, setSelectedCategoryId] = useState<number | ''>('')
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string>('')
   const [requirementSummary, setRequirementSummary] = useState('')
   const [inquirySubmitting, setInquirySubmitting] = useState(false)
   const [inquirySuccess, setInquirySuccess] = useState(false)
@@ -222,6 +222,10 @@ export const TutorDetailPage: React.FC = () => {
                 if (!isAuthenticated) {
                   navigate('/login')
                 } else {
+                  if (tutor.categories.length === 1 && !selectedCategoryId) {
+                    setSelectedCategoryId(String(tutor.categories[0].categoryId))
+                  }
+                  setErrorMessage('')
                   setInquiryModalOpen(true)
                 }
               }}
@@ -252,7 +256,24 @@ export const TutorDetailPage: React.FC = () => {
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {tutor.categories.map((c) => (
-                <div key={c.categoryId} className="p-3 rounded-xl border bg-secondary/30 flex items-center justify-between">
+                <div
+                  key={c.categoryId}
+                  onClick={() => {
+                    if (user?.userId !== tutor.userId) {
+                      if (!isAuthenticated) {
+                        navigate('/login')
+                      } else {
+                        setSelectedCategoryId(String(c.categoryId))
+                        setErrorMessage('')
+                        setInquiryModalOpen(true)
+                      }
+                    }
+                  }}
+                  className={`p-3 rounded-xl border bg-secondary/30 flex items-center justify-between transition ${
+                    user?.userId !== tutor.userId ? 'cursor-pointer hover:border-primary/50 hover:bg-secondary/60' : ''
+                  }`}
+                  title={user?.userId !== tutor.userId ? `Click to inquire about ${c.name}` : undefined}
+                >
                   <span className="font-semibold text-sm">{c.name}</span>
                   {c.gradeLevelTarget && (
                     <span className="text-[11px] px-2 py-0.5 rounded-md bg-background border text-muted-foreground">
@@ -498,19 +519,28 @@ export const TutorDetailPage: React.FC = () => {
 
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold">Select Subject</label>
-                  <select
-                    value={selectedCategoryId}
-                    onChange={(e) => setSelectedCategoryId(Number(e.target.value))}
-                    required
-                    className="w-full px-3 py-2 text-xs rounded-lg border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
-                  >
-                    <option value="">Choose a subject...</option>
-                    {tutor.categories.map((c) => (
-                      <option key={c.categoryId} value={c.categoryId}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
+                  {tutor.categories.length === 0 ? (
+                    <p className="text-xs text-muted-foreground p-2 rounded-lg border bg-secondary/30">
+                      This tutor has not listed any subjects yet.
+                    </p>
+                  ) : (
+                    <select
+                      value={selectedCategoryId}
+                      onChange={(e) => {
+                        setSelectedCategoryId(e.target.value)
+                        if (errorMessage) setErrorMessage('')
+                      }}
+                      required
+                      className="w-full px-3 py-2 text-xs rounded-lg border bg-background focus:outline-none focus:ring-1 focus:ring-primary"
+                    >
+                      <option value="">Choose a subject...</option>
+                      {tutor.categories.map((c) => (
+                        <option key={String(c.categoryId)} value={String(c.categoryId)}>
+                          {c.name} {c.gradeLevelTarget ? `(${c.gradeLevelTarget})` : ''}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
