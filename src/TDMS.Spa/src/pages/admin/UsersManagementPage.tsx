@@ -232,7 +232,7 @@ export const UsersManagementPage: React.FC = () => {
                             <span
                               key={role}
                               className={`px-2 py-0.5 rounded-md text-[10px] font-semibold ${role === 'SystemAdmin'
-                                  ? 'bg-blue-600 text-white shadow-xs'
+                                  ? 'bg-primary text-primary-foreground shadow-xs'
                                   : 'bg-secondary text-foreground border'
                                 }`}
                             >

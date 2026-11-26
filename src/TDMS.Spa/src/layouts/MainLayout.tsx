@@ -271,7 +271,7 @@ export const MainLayout: React.FC = () => {
                         onClick={() => setProfileDropdownOpen(false)}
                         className="flex items-center space-x-2.5 w-full px-3 py-2 text-xs font-semibold rounded-xl hover:bg-secondary transition text-foreground group"
                       >
-                        <ShieldCheck className="h-4 w-4 text-blue-500 shrink-0 group-hover:scale-110 transition-transform" />
+                        <ShieldCheck className="h-4 w-4 text-primary shrink-0 group-hover:scale-110 transition-transform" />
                         <div className="flex flex-col text-left">
                           <span>Admin Panel</span>
                           <span className="text-[10px] text-muted-foreground font-normal">
@@ -500,7 +500,7 @@ export const MainLayout: React.FC = () => {
                   <Link
                     to="/admin"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-blue-600 dark:text-blue-400 ${isActive('/admin') ? 'bg-blue-500/15 font-semibold' : 'hover:bg-secondary'
+                    className={`flex items-center space-x-3 px-3 py-2.5 rounded-xl text-sm font-medium transition text-primary ${isActive('/admin') ? 'bg-primary/15 font-semibold' : 'hover:bg-secondary'
                       }`}
                   >
                     <ShieldCheck className="h-4.5 w-4.5 shrink-0" />

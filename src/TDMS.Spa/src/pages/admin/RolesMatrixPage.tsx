@@ -275,7 +275,7 @@ export const RolesMatrixPage: React.FC = () => {
               <div className="flex items-center space-x-2">
                 <h2 className="text-xl font-bold">{activeRole.name}</h2>
                 {isSystemAdminRole && (
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-primary-foreground">
                     Full Platform Bypass (Immutable)
                   </span>
                 )}
@@ -298,7 +298,7 @@ export const RolesMatrixPage: React.FC = () => {
           </div>
 
           {isSystemAdminRole && (
-            <div className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/20 text-xs text-blue-600 dark:text-blue-400 flex items-start space-x-2">
+            <div className="p-4 rounded-xl bg-primary/10 border border-primary/20 text-xs text-primary flex items-start space-x-2">
               <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
               <span>
                 <strong>System Protection Rule:</strong> The SystemAdmin role automatically possesses 100% of all registered system permissions and UI navigation controls. Permissions cannot be individually revoked from SystemAdmin to prevent lockouts.
@@ -350,7 +350,7 @@ export const RolesMatrixPage: React.FC = () => {
                   <label
                     key={claim}
                     className={`flex items-center space-x-2.5 p-2.5 rounded-xl border text-xs cursor-pointer transition ${isChecked
-                      ? 'bg-blue-500/5 border-blue-500/30 font-semibold text-blue-600 dark:text-blue-400'
+                      ? 'bg-primary/5 border-primary/30 font-semibold text-primary'
                       : 'bg-background hover:bg-secondary text-muted-foreground'
                       } ${isSystemAdminRole ? 'cursor-not-allowed opacity-90' : ''}`}
                   >

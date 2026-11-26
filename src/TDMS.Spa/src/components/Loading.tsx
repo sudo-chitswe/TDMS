@@ -85,7 +85,7 @@ export const GlobalTopLoadingBar: React.FC = () => {
       aria-label="Loading remote data"
       className="fixed top-0 left-0 right-0 z-50 h-1 bg-primary/20 overflow-hidden pointer-events-none"
     >
-      <div className="h-full bg-gradient-to-r from-primary via-blue-400 to-primary animate-shimmer w-full" />
+      <div className="h-full bg-gradient-to-r from-primary via-purple-300 dark:via-fuchsia-400 to-primary animate-shimmer w-full" />
     </div>
   )
 }
